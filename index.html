@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Akrati ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    /* ---------- RESET & BASE ---------- */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #050505;
+      color: #f0edf5;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      cursor: default;
+      line-height: 1.5;
+    }
+    ::-webkit-scrollbar { width: 5px; background: #0d0a12; }
+    ::-webkit-scrollbar-thumb { background: #b48ad9; border-radius: 12px; }
+
+    /* ---------- LOADING OVERLAY ---------- */
+    #loader {
+      position: fixed;
+      inset: 0;
+      background: #050505;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 10000;
+      font-weight: 300;
+      letter-spacing: 1px;
+      transition: opacity 1.4s ease, visibility 1.4s;
+    }
+    #loader.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+    .loader-line {
+      font-size: 1.9rem;
+      min-height: 3.4rem;
+      color: #d6c8ec;
+      text-shadow: 0 0 20px #b48ad966;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .loader-cursor {
+      display: inline-block;
+      width: 3px;
+      height: 2rem;
+      background: #e9b0d4;
+      animation: blink 0.8s step-end infinite;
+      margin-left: 6px;
+    }
+    @keyframes blink { 0%,100%{ opacity:1; } 50%{ opacity:0; } }
+
+    /* ---------- CUSTOM CURSOR ---------- */
+    #cursor-glow {
+      position: fixed;
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #f3b5d4 20%, #b48ad9 80%);
+      pointer-events: none;
+      z-index: 9999;
+      mix-blend-mode: screen;
+      filter: blur(4px);
+      transform: translate(-50%, -50%);
+      transition: width 0.2s, height 0.2s, background 0.2s;
+      box-shadow: 0 0 50px #d78acb88;
+    }
+    #cursor-glow.hover { width: 48px; height: 48px; background: radial-gradient(circle, #fbc7d9, #c79ce6); }
+
+    /* ---------- FLOATING PARTICLES ---------- */
+    .float-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .float-particle {
+      position: absolute;
+      font-size: 1.3rem;
+      animation: floatUp linear infinite;
+      opacity: 0.3;
+      color: #d6b3e0;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 0.15; }
+      100% { transform: translateY(-10vh) rotate(720deg); opacity: 0.6; }
+    }
+
+    /* ---------- MAIN WRAPPER ---------- */
+    #main {
+      position: relative;
+      z-index: 2;
+      opacity: 0;
+      transition: opacity 1.8s ease;
+    }
+    #main.show { opacity: 1; }
+
+    /* ---------- GLASS CARD ---------- */
+    .glass {
+      background: rgba(255,255,255,0.03);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 40px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.7);
+    }
+    .section-pad {
+      padding: 5rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    h2.section-title {
+      font-weight: 300;
+      font-size: 2.2rem;
+      letter-spacing: 1px;
+      color: #c7b0e6;
+      margin-bottom: 2.5rem;
+      text-align: center;
+    }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2rem;
+    }
+    .hero h1 {
+      font-size: clamp(3.2rem, 12vw, 6rem);
+      font-weight: 700;
+      background: linear-gradient(135deg, #f3b5d4, #b48ad9, #f5cf8b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 80px #b48ad966;
+      margin-bottom: 0.6rem;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      font-weight: 300;
+      color: #cec2e2;
+      max-width: 560px;
+      margin-bottom: 2.5rem;
+      line-height: 1.7;
+    }
+    .btn-glow {
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.12);
+      padding: 0.9rem 2.8rem;
+      border-radius: 60px;
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: #f0edf5;
+      letter-spacing: 2px;
+      box-shadow: 0 0 30px #b48ad955;
+      transition: 0.3s;
+      cursor: pointer;
+      background: linear-gradient(145deg, #1e182a, #14101f);
+    }
+    .btn-glow:hover { transform: scale(1.02); box-shadow: 0 0 60px #d78acb88; border-color: #d78acb; }
+
+    /* ---------- TIMELINE ---------- */
+    .timeline-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+    .timeline-item {
+      opacity: 0;
+      transform: translateX(-20px);
+      transition: all 0.8s cubic-bezier(0.2, 0.9, 0.3, 1);
+      padding: 1.8rem 2rem;
+      border-left: 3px solid #b48ad9;
+      background: rgba(255,255,255,0.02);
+      backdrop-filter: blur(4px);
+      border-radius: 24px;
+    }
+    .timeline-item.show { opacity: 1; transform: translateX(0); }
+    .timeline-item h3 { color: #f3b5d4; font-weight: 600; letter-spacing: 0.5px; }
+    .timeline-item p { color: #cfc3e3; font-weight: 300; margin-top: 0.3rem; }
+
+    /* ---------- TRAITS ---------- */
+    .traits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1.5rem;
+    }
+    .trait-card {
+      background: rgba(255,255,255,0.03);
+      backdrop-filter: blur(6px);
+      border-radius: 30px;
+      padding: 1.5rem 0.5rem;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.05);
+      animation: floatSoft 4s ease-in-out infinite alternate;
+      transition: 0.25s;
+    }
+    .trait-card:nth-child(2) { animation-delay: 0.5s; }
+    .trait-card:nth-child(3) { animation-delay: 1s; }
+    .trait-card:nth-child(4) { animation-delay: 1.5s; }
+    .trait-card:nth-child(5) { animation-delay: 2s; }
+    .trait-card:nth-child(6) { animation-delay: 2.5s; }
+    @keyframes floatSoft { 0% { transform: translateY(0); } 100% { transform: translateY(-8px); } }
+    .trait-card i { font-size: 2.4rem; color: #f3b5d4; margin-bottom: 0.3rem; display: block; }
+    .trait-card span { font-weight: 400; color: #e4d8f0; }
+
+    /* ---------- LETTER ---------- */
+    .letter-card {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 2.8rem 2.2rem;
+      background: rgba(18, 12, 28, 0.7);
+      backdrop-filter: blur(14px);
+      border-radius: 50px;
+      border: 1px solid rgba(255,215,215,0.06);
+    }
+    .typewriter-box {
+      font-size: 1.2rem;
+      line-height: 1.9rem;
+      font-weight: 300;
+      color: #e2d6f0;
+      min-height: 10rem;
+    }
+    .typewriter-box .cursor-blink {
+      display: inline-block;
+      width: 3px; height: 1.4rem;
+      background: #f3b5d4;
+      margin-left: 4px;
+      animation: blink 0.8s step-end infinite;
+    }
+
+    /* ---------- HEART ---------- */
+    .heart-section {
+      text-align: center;
+      padding: 2rem 0;
+    }
+    .glowing-heart-btn {
+      background: none;
+      border: none;
+      font-size: 5.5rem;
+      color: #f06a9e;
+      text-shadow: 0 0 70px #f06a9eaa, 0 0 130px #f06a9e55;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+    .glowing-heart-btn:active { transform: scale(0.9); }
+    .heart-message {
+      font-size: 1.6rem;
+      font-weight: 300;
+      min-height: 3.8rem;
+      margin-top: 1.2rem;
+      color: #e8def5;
+    }
+
+    /* ---------- PROPOSAL ---------- */
+    .proposal-box {
+      text-align: center;
+      padding: 2rem 1rem;
+    }
+    .proposal-title {
+      font-size: clamp(2.8rem, 10vw, 4.8rem);
+      background: linear-gradient(135deg, #f5cf8b, #f3b5d4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 70px #f3b5d466;
+      font-weight: 600;
+    }
+    .proposal-sub {
+      font-size: 2.2rem;
+      margin: 0.8rem 0;
+      color: #dcc6f0;
+    }
+    .proposal-btns {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.8rem;
+      margin: 2rem 0;
+    }
+    .btn-proposal {
+      padding: 0.9rem 2.6rem;
+      border-radius: 60px;
+      font-size: 1.2rem;
+      font-weight: 500;
+      background: rgba(255,255,255,0.04);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: #f0edf5;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+    .btn-proposal.yes { background: #f06a9e33; border-color: #f06a9e; box-shadow: 0 0 30px #f06a9e44; }
+    .btn-proposal.yes:hover { background: #f06a9e66; transform: scale(1.02); }
+    .btn-proposal.no { background: transparent; }
+    .btn-proposal.no:hover { border-color: #b48ad9; }
+    .proposal-response {
+      font-size: 1.6rem;
+      font-weight: 300;
+      min-height: 6rem;
+      margin-top: 1.5rem;
+      color: #ddd0f0;
+    }
+
+    /* ---------- MUSIC BUTTON ---------- */
+    .music-btn {
+      position: fixed;
+      bottom: 2rem; right: 2rem;
+      z-index: 99;
+      background: rgba(18,12,28,0.7);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 50px;
+      padding: 0.6rem 1.6rem;
+      color: #e8def5;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: 0.3s;
+    }
+    .music-btn:hover { border-color: #b48ad9; box-shadow: 0 0 30px #b48ad955; }
+
+    /* ---------- FOOTER ---------- */
+    .footer {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      color: #7f6f96;
+      font-weight: 300;
+      letter-spacing: 1px;
+      border-top: 1px solid rgba(255,255,255,0.03);
+      margin-top: 2rem;
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 640px) {
+      .section-pad { padding: 3rem 1.2rem; }
+      .hero h1 { font-size: 3.6rem; }
+      .letter-card { padding: 2rem 1.2rem; }
+      .trait-card { padding: 1.2rem 0.3rem; }
+      .proposal-title { font-size: 2.6rem; }
+    }
+
+    /* ---------- CONFETTI ---------- */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      z-index: 9998;
+      pointer-events: none;
+      display: none;
+    }
+
+    /* ---------- GALLERY ---------- */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 1.2rem;
+      margin-top: 1.2rem;
+    }
+    .gallery-item {
+      border-radius: 28px;
+      overflow: hidden;
+      background: #14101f;
+      aspect-ratio: 1/1;
+      transition: 0.3s;
+      cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.04);
+    }
+    .gallery-item img { width:100%; height:100%; object-fit:cover; transition:0.5s; }
+    .gallery-item:hover img { transform:scale(1.06); }
+    .gallery-item:hover { box-shadow: 0 0 40px #b48ad955; }
+    .lightbox {
+      position:fixed; inset:0; background:rgba(0,0,0,0.92); backdrop-filter:blur(20px);
+      display:flex; justify-content:center; align-items:center; z-index:999;
+      opacity:0; visibility:hidden; transition:0.35s;
+    }
+    .lightbox.open { opacity:1; visibility:visible; }
+    .lightbox img { max-width:92%; max-height:92%; border-radius:30px; box-shadow:0 0 100px #b48ad988; }
+  </style>
+</head>
+<body>
+
+  <!-- LOADER -->
+  <div id="loader">
+    <div class="loader-line" id="loaderText"></div>
+    <span class="loader-cursor"></span>
+  </div>
+
+  <!-- CURSOR GLOW -->
+  <div id="cursor-glow"></div>
+
+  <!-- FLOATING LAYER -->
+  <div class="float-layer" id="floatLayer"></div>
+
+  <!-- MUSIC BUTTON -->
+  <button class="music-btn" id="musicToggle"><i class="fas fa-music"></i> <span id="musicLabel">off</span></button>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox"><img id="lightboxImg" src="" alt="preview" /></div>
+
+  <!-- CONFETTI CANVAS -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- ===== MAIN ===== -->
+  <div id="main">
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <h1>Hi Akrati ❤️</h1>
+      <p>We may not have met in person yet, but every conversation with you has made my days brighter.</p>
+      <button class="btn-glow" id="beginBtn">Let's Begin</button>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="section-pad">
+      <h2 class="section-title">✦ memories we're creating</h2>
+      <div class="gallery-grid" id="galleryGrid">
+        <div class="gallery-item"><img src="https://picsum.photos/seed/akrati1/400/400" alt="memory" /></div>
+        <div class="gallery-item"><img src="https://picsum.photos/seed/akrati2/400/400" alt="memory" /></div>
+        <div class="gallery-item"><img src="https://picsum.photos/seed/akrati3/400/400" alt="memory" /></div>
+        <div class="gallery-item"><img src="https://picsum.photos/seed/akrati4/400/400" alt="memory" /></div>
+        <div class="gallery-item"><img src="https://picsum.photos/seed/akrati5/400/400" alt="memory" /></div>
+        <div class="gallery-item"><img src="https://picsum.photos/seed/akrati6/400/400" alt="memory" /></div>
+      </div>
+    </section>
+
+    <!-- OUR STORY -->
+    <section class="section-pad" id="story">
+      <h2 class="section-title">✦ our story</h2>
+      <div class="timeline-grid">
+        <div class="timeline-item"><h3>💬 The First Message</h3><p>"I never imagined that a simple online conversation could become something I would look forward to every day."</p></div>
+        <div class="timeline-item"><h3>🌷 Getting to Know You</h3><p>"With every chat, I discovered how kind, funny, and wonderful you are."</p></div>
+        <div class="timeline-item"><h3>✨ The Reason I Smile</h3><p>"Sometimes all it takes is one notification from you to make my entire day better."</p></div>
+        <div class="timeline-item"><h3>🌟 One Hope</h3><p>"Maybe today we're just talking through screens... but I hope one day we'll meet and create memories together."</p></div>
+      </div>
+    </section>
+
+    <!-- WHAT I LIKE ABOUT YOU -->
+    <section class="section-pad">
+      <h2 class="section-title">♡ what i like about you</h2>
+      <div class="traits-grid">
+        <div class="trait-card"><i class="fas fa-smile"></i><span>Your Smile</span></div>
+        <div class="trait-card"><i class="fas fa-heart"></i><span>Your Kindness</span></div>
+        <div class="trait-card"><i class="fas fa-star"></i><span>Your Nature</span></div>
+        <div class="trait-card"><i class="fas fa-seedling"></i><span>Your Innocence</span></div>
+        <div class="trait-card"><i class="fas fa-comment"></i><span>The Way You Talk</span></div>
+        <div class="trait-card"><i class="fas fa-sun"></i><span>The Happiness You Bring</span></div>
+      </div>
+    </section>
+
+    <!-- MESSAGE FOR YOU -->
+    <section class="section-pad">
+      <h2 class="section-title">✧ a message for you</h2>
+      <div class="letter-card glass">
+        <div class="typewriter-box" id="typewriterBox"><span id="typewriterSpan"></span><span class="cursor-blink"></span></div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE HEART -->
+    <section class="section-pad heart-section">
+      <button class="glowing-heart-btn" id="heartBtn"><i class="fas fa-heart"></i></button>
+      <div class="heart-message" id="heartMessage">❤️ click the heart</div>
+    </section>
+
+    <!-- FINAL PROPOSAL -->
+    <section class="section-pad" id="proposalSection">
+      <div class="proposal-box">
+        <div class="proposal-title">Akrati...</div>
+        <div class="proposal-sub">Will You Be My Girlfriend? ❤️</div>
+        <div style="font-size:3.6rem; margin:0.5rem 0; color:#f06a9e; text-shadow:0 0 60px #f06a9e66;">💖</div>
+        <div class="proposal-btns">
+          <button class="btn-proposal yes" id="yesBtn">💖 Yes</button>
+          <button class="btn-proposal no" id="needTimeBtn">😊 I Need Some Time</button>
+        </div>
+        <div class="proposal-response" id="proposalResponse"></div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      Made with ❤️ especially for Akrati. &nbsp;·&nbsp; <span id="yearFooter"></span>
+    </footer>
+  </div>
+
+  <script>
+    // ================================================================
+    //  LOADER typewriter
+    // ================================================================
+    const loaderLines = ["Initializing...", "Connecting...", "Searching for someone special...", "One beautiful soul found...", "Akrati ❤️"];
+    let lIdx = 0, cIdx = 0;
+    const loaderEl = document.getElementById('loaderText');
+    const loaderContainer = document.getElementById('loader');
+    function typeLoader() {
+      if (lIdx >= loaderLines.length) {
+        loaderContainer.classList.add('hide');
+        document.getElementById('main').classList.add('show');
+        return;
+      }
+      const line = loaderLines[lIdx];
+      if (cIdx < line.length) {
+        loaderEl.textContent = line.slice(0, cIdx+1);
+        cIdx++;
+        setTimeout(typeLoader, 40);
+      } else {
+        cIdx = 0; lIdx++;
+        setTimeout(typeLoader, 380);
+      }
+    }
+    typeLoader();
+
+    // ================================================================
+    //  FLOATING PARTICLES
+    // ================================================================
+    const emojis = ['❤️','✦','✨','🌸','💫','♥','🌙'];
+    const floatLayer = document.getElementById('floatLayer');
+    for (let i=0; i<45; i++) {
+      const el = document.createElement('div');
+      el.className = 'float-particle';
+      el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      el.style.left = Math.random() * 100 + '%';
+      el.style.fontSize = (0.7 + Math.random() * 1.6) + 'rem';
+      el.style.animationDuration = (16 + Math.random() * 22) + 's';
+      el.style.animationDelay = (Math.random() * 18) + 's';
+      el.style.opacity = 0.15 + Math.random() * 0.35;
+      floatLayer.appendChild(el);
+    }
+
+    // ================================================================
+    //  CURSOR
+    // ================================================================
+    const cursor = document.getElementById('cursor-glow');
+    document.addEventListener('mousemove', e => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
+    });
+    document.querySelectorAll('button, .gallery-item, .trait-card, .btn-proposal, .glowing-heart-btn, .timeline-item')
+      .forEach(el => {
+        el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+        el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+      });
+
+    // ================================================================
+    //  SCROLL ANIMATIONS
+    // ================================================================
+    const timelineItems = document.querySelectorAll('.timeline-item');
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('show'); });
+    }, { threshold: 0.2 });
+    timelineItems.forEach(item => obs.observe(item));
+
+    // ================================================================
+    //  BEGIN BUTTON
+    // ================================================================
+    document.getElementById('beginBtn').addEventListener('click', () => {
+      document.getElementById('story').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // ================================================================
+    //  LIGHTBOX
+    // ================================================================
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    document.querySelectorAll('.gallery-item img').forEach(img => {
+      img.addEventListener('click', () => {
+        lightboxImg.src = img.src;
+        lightbox.classList.add('open');
+      });
+    });
+    lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') lightbox.classList.remove('open'); });
+
+    // ================================================================
+    //  TYPEWRITER
+    // ================================================================
+    const letterText = `Life introduces people in unexpected ways. I never thought someone I met online could become so important to me. You make ordinary conversations feel special. You make me smile without even trying. I don't know what the future has planned... But I'd love to discover it with you.`;
+    let letterIdx = 0;
+    const typeSpan = document.getElementById('typewriterSpan');
+    const typeBox = document.getElementById('typewriterBox');
+    function typeLetter() {
+      if (letterIdx < letterText.length) {
+        typeSpan.textContent += letterText[letterIdx];
+        letterIdx++;
+        setTimeout(typeLetter, 22);
+      } else {
+        document.querySelector('#typewriterBox .cursor-blink').style.display = 'none';
+      }
+    }
+    const letterObs = new IntersectionObserver(entries => {
+      if (entries[0].isIntersecting && letterIdx === 0) typeLetter();
+    }, { threshold: 0.3 });
+    letterObs.observe(typeBox);
+
+    // ================================================================
+    //  INTERACTIVE HEART
+    // ================================================================
+    const heartBtn = document.getElementById('heartBtn');
+    const heartMsg = document.getElementById('heartMessage');
+    let heartStep = 0;
+    const heartMessages = [
+      "I have something to tell you...",
+      "You've become very special to me.",
+      "And I don't want to keep it hidden anymore."
+    ];
+    heartBtn.addEventListener('click', () => {
+      // particle burst
+      for (let i=0; i<35; i++) {
+        const p = document.createElement('div');
+        p.textContent = ['❤️','💖','✨','🌸','♥'][Math.floor(Math.random()*5)];
+        p.style.position = 'fixed';
+        p.style.left = (window.innerWidth/2 + (Math.random()-0.5)*260) + 'px';
+        p.style.top = (window.innerHeight/2 + (Math.random()-0.5)*260) + 'px';
+        p.style.fontSize = (1.2+Math.random()*2)+'rem';
+        p.style.pointerEvents = 'none';
+        p.style.zIndex = '999';
+        p.style.transition = 'all 1.2s cubic-bezier(0.2,0.9,0.3,1)';
+        document.body.appendChild(p);
+        requestAnimationFrame(() => {
+          p.style.transform = `translate(${(Math.random()-0.5)*600}px, ${(Math.random()-0.5)*500-200}px) scale(0.2)`;
+          p.style.opacity = '0';
+        });
+        setTimeout(() => p.remove(), 1500);
+      }
+      if (heartStep < heartMessages.length) {
+        heartMsg.textContent = heartMessages[heartStep];
+        heartStep++;
+      } else {
+        document.getElementById('proposalSection').scrollIntoView({ behavior: 'smooth' });
+        heartMsg.textContent = '💖 scroll down ❤️';
+      }
+    });
+
+    // ================================================================
+    //  PROPOSAL LOGIC
+    // ================================================================
+    const proposalResponse = document.getElementById('proposalResponse');
+    const yesBtn = document.getElementById('yesBtn');
+    const needBtn = document.getElementById('needTimeBtn');
+
+    function launchCelebration() {
+      const canvas = document.getElementById('confettiCanvas');
+      canvas.style.display = 'block';
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const ctx = canvas.getContext('2d');
+      let particles = [];
+      for (let i=0; i<180; i++) {
+        particles.push({
+          x: Math.random()*canvas.width, y: Math.random()*canvas.height-80,
+          w: 5+Math.random()*10, h: 5+Math.random()*10,
+          color: `hsl(${Math.random()*360}, 80%, 65%)`,
+          vx: (Math.random()-0.5)*3, vy: 2+Math.random()*4,
+          rot: 0, rotSpeed: (Math.random()-0.5)*0.2,
+        });
+      }
+      let firework = [];
+      for (let i=0; i<90; i++) {
+        firework.push({
+          x: canvas.width/2 + (Math.random()-0.5)*350,
+          y: canvas.height/2 + (Math.random()-0.5)*250,
+          vx: (Math.random()-0.5)*12, vy: (Math.random()-0.5)*12 - 5,
+          life: 1, color: `hsl(${Math.random()*360}, 90%, 70%)`,
+          size: 4+Math.random()*7,
+        });
+      }
+      let frame = 0;
+      function draw() {
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        particles.forEach(p => {
+          p.x += p.vx; p.y += p.vy; p.vy += 0.04; p.rot += p.rotSpeed;
+          ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot);
+          ctx.fillStyle = p.color; ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+          ctx.restore();
+        });
+        firework.forEach(f => {
+          f.x += f.vx; f.y += f.vy; f.vy += 0.06; f.life -= 0.007;
+          ctx.globalAlpha = f.life;
+          ctx.beginPath(); ctx.arc(f.x, f.y, f.size*f.life, 0, 2*Math.PI);
+          ctx.fillStyle = f.color; ctx.fill();
+          ctx.globalAlpha = 1;
+        });
+        if (frame % 3 === 0) {
+          firework.push({
+            x: canvas.width/2 + (Math.random()-0.5)*450,
+            y: canvas.height/2 + (Math.random()-0.5)*350,
+            vx: (Math.random()-0.5)*10, vy: (Math.random()-0.5)*10-5,
+            life: 1, color: `hsl(${Math.random()*360}, 90%, 70%)`,
+            size: 4+Math.random()*7,
+          });
+        }
+        frame++;
+        if (frame < 350) requestAnimationFrame(draw);
+        else { canvas.style.display = 'none'; }
+      }
+      draw();
+    }
+
+    yesBtn.addEventListener('click', () => {
+      proposalResponse.innerHTML = 'Thank you for making me the happiest person today. ❤️';
+      document.body.style.background = 'linear-gradient(145deg, #1a0e1f, #2a1a35, #1a1124)';
+      launchCelebration();
+    });
+
+    needBtn.addEventListener('click', () => {
+      proposalResponse.innerHTML = `That's completely okay. Take all the time you need. No matter what your answer is, I'll always respect your decision. Thank you for reading this. ❤️`;
+    });
+
+    // ================================================================
+    //  MUSIC
+    // ================================================================
+    let audioCtx = null;
+    let isPlaying = false;
+    const musicToggle = document.getElementById('musicToggle');
+    const musicLabel = document.getElementById('musicLabel');
+    function toggleMusic() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (isPlaying) { audioCtx.suspend(); musicLabel.textContent = 'off'; isPlaying = false; return; }
+      audioCtx.resume();
+      musicLabel.textContent = 'on';
+      isPlaying = true;
+      const notes = [523.25, 587.33, 659.25, 783.99, 880.00];
+      let idx = 0;
+      function playNote() {
+        if (!isPlaying) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(notes[idx % notes.length], audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.07, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 1.8);
+        osc.start(); osc.stop(audioCtx.currentTime + 1.8);
+        idx++;
+        setTimeout(playNote, 1000);
+      }
+      playNote();
+    }
+    musicToggle.addEventListener('click', toggleMusic);
+
+    // ================================================================
+    //  FOOTER YEAR
+    // ================================================================
+    document.getElementById('yearFooter').textContent = new Date().getFullYear();
+
+    // ================================================================
+    //  Hide cursor on touch
+    // ================================================================
+    if ('ontouchstart' in window) document.getElementById('cursor-glow').style.display = 'none';
+  </script>
+</body>
+</html>
